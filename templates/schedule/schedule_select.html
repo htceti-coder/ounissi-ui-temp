@@ -1,20 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Select Schedule</title>
-</head>
-<body>
+{% extends 'base2.html' %}
+{% block title %}Select Schedule{% endblock %}
+{% block content %}
+<div class="w3-panel">
     <h1>Select a Schedule</h1>
-    <form action="{% url 'schedule/schedule_items' %}" method="get"> <!-- Update 'schedule_items' to the name of the view that renders schedule_items_for_schedule.html -->
-        <label for="scheduleSelect">Choose a Schedule:</label>
-        <select name="schedule" id="scheduleSelect">
-            {% for schedule in schedules %}
-                <option value="{{ schedule.id }}">{{ schedule.schedule_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Show Schedule Items">
-    </form>
-</body>
-</html>
+    <p>Choose a schedule to see its tasks and employees.</p>
+    <ul>
+      {% for schedule in schedules %}
+        <li><a href="{% url 'schedule_items' schedule.pk %}">{{ schedule }}</a></li>
+      {% empty %}<li>No schedules are available.</li>{% endfor %}
+    </ul>
+</div>
+{% endblock %}

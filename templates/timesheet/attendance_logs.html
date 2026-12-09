@@ -15,7 +15,7 @@
     </select>
   </div>
   {% if connection_status %}
-    <p>Connexion Terminal: <span style="color: green">OK</span> </p>
+    <p>Connexion Terminal: <span class="ui-text--success">OK</span> </p>
     <p>Si la liste contien des lignes avec des employés inexistants:<br>
       <ul>
           <li>Identifier les employés inexistants.</li>
@@ -23,7 +23,7 @@
       </ul>
     </p>
   {% else %}
-    <p>Connexion Terminal: <span style="color: red">Echec</span></p>
+    <p>Connexion Terminal: <span class="ui-text--danger">Echec</span></p>
   {% endif %}
 
   <form method="get" class="form-inline mb-3">

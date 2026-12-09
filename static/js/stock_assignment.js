@@ -42,7 +42,7 @@
         });
     }
 
-    function closeModal() { modal.style.display = 'none'; }
+    function closeModal() { modal.style.display = 'none'; modal.setAttribute('aria-hidden', 'true'); }
     document.getElementById('close-button').addEventListener('click', closeModal);
     modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
@@ -78,6 +78,7 @@
         feedback.textContent = '';
         feedback.className = '';
         modal.style.display = 'block';
+        modal.setAttribute('aria-hidden', 'false');
         document.getElementById('confirm-save').focus();
     });
 

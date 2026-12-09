@@ -5,14 +5,6 @@
 <div class="w3-container w3-margin-top">
     <h2>Mon Espace Personnel</h2>
 
-    {% if messages %}
-        {% for message in messages %}
-            <div class="w3-panel {% if message.tags == 'success' %}w3-green{% else %}w3-red{% endif %} w3-round w3-padding">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
-
     <!-- Filter Form Card -->
     <div class="w3-row w3-card w3-padding w3-white w3-round">
         <form method="get" action="" class="w3-container">

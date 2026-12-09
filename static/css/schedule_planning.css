@@ -3,8 +3,7 @@
 .planner-header h1 { margin:4px 0 6px; }
 .planner-header p { margin:0; color:var(--ui-muted); }
 .planner-header .btn { white-space:nowrap; }
-.planner-eyebrow { color:var(--ui-emerald-strong) !important; font-size:11px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
-html[data-theme="dark"] .planner-eyebrow { color:#9ce2cf !important; }
+.planner-eyebrow { color:var(--ui-success-text) !important; font-size:11px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
 .planner { display:grid; gap:16px; margin-top:16px; }
 .planner-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); overflow:hidden; border:1px solid var(--ui-border); border-radius:10px; background:var(--ui-surface); }
 .planner-summary > div { min-width:0; padding:15px 18px; border-right:1px solid var(--ui-border); }
@@ -14,8 +13,7 @@ html[data-theme="dark"] .planner-eyebrow { color:#9ce2cf !important; }
 .planner-summary strong { margin-top:3px; color:var(--ui-text); font-size:19px; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .planner-section { min-width:0; padding:20px; border:1px solid var(--ui-border); border-radius:10px; background:var(--ui-surface); }
 .planner-section__head { display:flex; gap:12px; align-items:flex-start; margin-bottom:17px; }
-.planner-section__head > span { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:8px; background:#e8f5f0; color:#076753; font-size:11px; font-weight:800; }
-html[data-theme="dark"] .planner-section__head > span { background:#1b493e; color:#a8ebd8; }
+.planner-section__head > span { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:8px; background:var(--ui-success-bg); color:var(--ui-success-text); font-size:11px; font-weight:800; }
 .ounissi-app .planner-section__head h2 { margin:0; font-size:16px; }
 .planner-section__head p, .planner-subsection__head p { margin:4px 0 0; color:var(--ui-muted); font-size:12px; }
 .planner-section__head--spread > div { flex:1 1 auto; }
@@ -35,8 +33,7 @@ html[data-theme="dark"] .planner-section__head > span { background:#1b493e; colo
 .planner-list-actions { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px; }
 .planner-catalog { display:grid; gap:4px; min-height:80px; }
 .planner-catalog-row { display:flex; gap:10px; align-items:flex-start; min-width:0; margin:0; padding:9px 10px; border:1px solid var(--ui-border); border-radius:7px; background:var(--ui-surface-soft); cursor:pointer; }
-.planner-catalog-row:has(input:checked) { border-color:#6ab8a4; background:#edf8f4; }
-html[data-theme="dark"] .planner-catalog-row:has(input:checked) { border-color:#4d9f8b; background:#1a3c36; }
+.planner-catalog-row:has(input:checked) { border-color:var(--ui-success-border); background:var(--ui-success-bg); }
 .planner-catalog-row input { flex:0 0 auto; margin-top:3px; }
 .planner-catalog-row strong, .planner-catalog-row small { display:block; overflow-wrap:anywhere; }
 .planner-catalog-row strong { color:var(--ui-text); font-size:13px; }
@@ -51,7 +48,7 @@ html[data-theme="dark"] .planner-catalog-row:has(input:checked) { border-color:#
 .planner-bulk { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:10px 0; }
 .planner-bulk label { margin:0; font-size:12px; }
 .ounissi-app .planner-bulk input { width:105px !important; padding:6px 8px; }
-.planner-table-wrap { overflow-x:auto; border:1px solid var(--ui-border); border-radius:8px; }
+.planner-table-wrap { position:relative; overflow-x:auto; border:1px solid var(--ui-border); border-radius:8px; }
 .ounissi-app .planner-table { width:100%; margin:0; border-collapse:collapse; font-size:12px; }
 .planner-table th { color:var(--ui-muted); background:var(--ui-surface-soft); font-size:11px; white-space:nowrap; }
 .planner-table :is(th,td) { padding:9px 10px; border-bottom:1px solid var(--ui-border); vertical-align:middle; }
@@ -59,8 +56,7 @@ html[data-theme="dark"] .planner-catalog-row:has(input:checked) { border-color:#
 .planner-table td:first-child { overflow-wrap:anywhere; }
 .planner-table td small { display:block; margin-top:3px; color:var(--ui-muted); }
 .ounissi-app .planner-table input { min-width:108px; padding:6px 8px; font-variant-numeric:tabular-nums; }
-.planner-table .planner-danger { color:#b42318; font-weight:700; }
-html[data-theme="dark"] .planner-table .planner-danger { color:#fda29b; }
+.ounissi-app table.planner-table td.planner-danger { color:var(--ui-danger-text); font-weight:700; }
 .planner-manual { margin:16px 0 22px; padding:14px; border:1px solid var(--ui-border); border-radius:8px; background:var(--ui-surface-soft); }
 .planner-manual h3 { margin-bottom:12px !important; }
 .planner-manual button { white-space:nowrap; }
@@ -68,12 +64,9 @@ html[data-theme="dark"] .planner-table .planner-danger { color:#fda29b; }
 .planner-assignment-head input { min-width:210px !important; }
 .planner-notice { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1px solid; border-radius:8px; font-size:13px; line-height:1.5; }
 .planner-notice[hidden], .planner-feedback[hidden] { display:none !important; }
-.planner-notice--info { border-color:#b7dbd2; background:#eff9f6; color:#285d50; }
-.planner-notice--warning { margin:12px 0; border-color:#ead18b; background:#fffae8; color:#765000; }
-html[data-theme="dark"] .planner-notice--info { border-color:#2d6b5c; background:#183a35; color:#c0ebdf; }
-html[data-theme="dark"] .planner-notice--warning { border-color:#866c2d; background:#40351b; color:#ffe3a1; }
-.planner-feedback { padding:12px 14px; border:1px solid #e5a8a5; border-radius:8px; background:#fff1f0; color:#9d2520; font-size:13px; }
-html[data-theme="dark"] .planner-feedback { border-color:#945d5c; background:#442728; color:#ffc9c6; }
+.planner-notice--info { border-color:var(--ui-info-border); background:var(--ui-info-bg); color:var(--ui-info-text); }
+.planner-notice--warning { margin:12px 0; border-color:var(--ui-warning-border); background:var(--ui-warning-bg); color:var(--ui-warning-text); }
+.planner-feedback { padding:12px 14px; border:1px solid var(--ui-danger-border); border-radius:8px; background:var(--ui-danger-bg); color:var(--ui-danger-text); font-size:13px; }
 .planner-save { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:2px 0 20px; }
 .planner-save p { margin:0; color:var(--ui-muted); font-size:12px; }
 .planning-detail { display:grid; gap:16px; }

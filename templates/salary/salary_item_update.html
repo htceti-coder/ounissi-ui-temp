@@ -1,3 +1,7 @@
+{% extends 'base2.html' %}
+{% block title %}Update Salary Item{% endblock %}
+{% block content %}
+<div class="w3-panel">
 <!-- templates/salary_item_update.html -->
 <h1>Update Salary Item</h1>
 <form method="post">
@@ -5,3 +9,5 @@
   {{ form.as_p }}
   <button type="submit">Update</button>
 </form>
+</div>
+{% endblock %}

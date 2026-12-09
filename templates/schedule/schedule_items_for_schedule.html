@@ -1,3 +1,7 @@
+{% extends 'base2.html' %}
+{% block title %}Schedule details{% endblock %}
+{% block content %}
+<div class="w3-panel">
 <h2>Schedule: {{ schedule.schedule_name }}</h2>
 
 <h3>Tasks</h3>
@@ -13,3 +17,5 @@
     <li>{{ schedule_employee.employee.first_name }}</li>
   {% endfor %}
 </ul>
+</div>
+{% endblock %}

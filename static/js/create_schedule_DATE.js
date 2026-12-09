@@ -484,7 +484,7 @@ function fillScheduleIntermediateTables() {
 				if (employeeRow) {
 				const assignedTimeCell = employeeRow.querySelector("td:nth-child(4)");
 				assignedTimeCell.textContent = minutesToTimeString(employee.total_assigned_hours); // Update Assigned Time
-				assignedTimeCell.style.color = employee.total_assigned_hours > employee.working_hours ? "red" : ""; // Apply red color if exceeded
+				assignedTimeCell.classList.toggle("ui-text--danger", employee.total_assigned_hours > employee.working_hours);
 
 				}
 			}
@@ -496,7 +496,7 @@ function fillScheduleIntermediateTables() {
 			if (taskRow) {
 			  const assignedTimeCell = taskRow.querySelector("td:nth-child(4)");
 				assignedTimeCell.textContent = minutesToTimeString(task.total_assigned_time); // Update Assigned Time
-				assignedTimeCell.style.color = task.total_assigned_time > task.total_duration ? "red" : ""; // Apply red color if exceeded
+				assignedTimeCell.classList.toggle("ui-text--danger", task.total_assigned_time > task.total_duration);
 				}
 		  }
 		}

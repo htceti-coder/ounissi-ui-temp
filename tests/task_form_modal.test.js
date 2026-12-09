@@ -13,7 +13,8 @@ function setup(fetch) {
         querySelector(selector) { return selector === '#modelForm' && this.innerHTML.includes('id="modelForm"') ? {} : null; }
     };
     const modal = {
-        style: {display: 'none'}, attributes: {},
+        // The shared W3 stylesheet supplies the initial hidden state.
+        style: {display: ''}, attributes: {'aria-hidden': 'true'},
         setAttribute(name, value) { this.attributes[name] = value; },
         querySelector(selector) {
             if (selector === '[data-task-form-submit]') return footer;
@@ -55,6 +56,9 @@ function response(status, body, type = 'text/html', redirected = false) {
         options = request;
         return response(200, '<form id="modelForm"></form>');
     });
+    success.handlers.keydown({key: 'Escape'});
+    assert.equal(success.modal.style.display, '', 'Escape does not change a CSS-hidden dialog');
+    assert.equal(success.modal.attributes['aria-hidden'], 'true');
     await success.click();
     assert.equal(success.modal.movedToBody, true);
     assert.equal(success.modal.style.display, 'block');

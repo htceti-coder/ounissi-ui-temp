@@ -111,7 +111,7 @@
 
                 <!-- Added leave_type Dropdown Cell -->
                 <td class="w3-border-left">
-                    <select class="leave_type w3-select w3-border w3-round w3-tiny" style="padding: 2px; width: 100%;">
+                    <select class="leave_type w3-select w3-border w3-round ui-table-select">
                         <option value="NONE" {% if item.obj.leave_type == 'NONE' %}selected{% endif %}>Aucun</option>
                         <option value="PAID" {% if item.obj.leave_type == 'PAID' %}selected{% endif %}>Congé Payé</option>
                         <option value="SICK" {% if item.obj.leave_type == 'SICK' %}selected{% endif %}>Congé Maladie</option>

@@ -1,0 +1,145 @@
+/*
+ * Shared semantic theme for the application shell, including legacy W3 and
+ * Bootstrap components. Feature styles should use these tokens rather than
+ * introducing page-specific colors. The color names describe meaning, not a
+ * particular library or a fixed light/dark appearance.
+ */
+:root {
+    --ui-success-text: #075f4a;
+    --ui-success-bg: #e8f6f1;
+    --ui-success-border: #9fcfbe;
+    --ui-warning-text: #714b00;
+    --ui-warning-bg: #fff7df;
+    --ui-warning-border: #e5c87c;
+    --ui-danger-text: #a12622;
+    --ui-danger-bg: #fff1f0;
+    --ui-danger-border: #e4aaa7;
+    --ui-info-text: #155878;
+    --ui-info-bg: #eaf5fa;
+    --ui-info-border: #a9cfdf;
+    --ui-action-primary: #076753;
+    --ui-action-danger: #b42318;
+    --ui-action-on-solid: #fff;
+    --ui-progress-fill: #087e68;
+}
+
+html[data-theme="dark"] {
+    --ui-success-text: #a5e7d1;
+    --ui-success-bg: #1b493e;
+    --ui-success-border: #4d9f8b;
+    --ui-warning-text: #ffe3a1;
+    --ui-warning-bg: #40351b;
+    --ui-warning-border: #a2833a;
+    --ui-danger-text: #ffc9c6;
+    --ui-danger-bg: #442728;
+    --ui-danger-border: #ad6867;
+    --ui-info-text: #b9e4f6;
+    --ui-info-bg: #193b51;
+    --ui-info-border: #5489a3;
+    --ui-progress-fill: #28b68f;
+}
+
+/* Messages and validation states share the same palette in either theme. */
+.ounissi-app .app-alert--success, .ounissi-app .alert-success {
+    color: var(--ui-success-text); background: var(--ui-success-bg); border-color: var(--ui-success-border);
+}
+.ounissi-app .app-alert--warning, .ounissi-app .alert-warning {
+    color: var(--ui-warning-text); background: var(--ui-warning-bg); border-color: var(--ui-warning-border);
+}
+.ounissi-app :is(.app-alert--error, .app-alert--danger, .alert-danger) {
+    color: var(--ui-danger-text); background: var(--ui-danger-bg); border-color: var(--ui-danger-border);
+}
+.ounissi-app .app-alert--info, .ounissi-app .alert-info {
+    color: var(--ui-info-text); background: var(--ui-info-bg); border-color: var(--ui-info-border);
+}
+.ounissi-app .app-alert > i { color: inherit; }
+.ounissi-app .app-alert a { color: inherit; text-decoration: underline; }
+.ounissi-app ul.errorlist { color: var(--ui-danger-text); background: var(--ui-danger-bg); }
+.ounissi-app .page-intro__badge { color: var(--ui-success-text); background: var(--ui-success-bg); }
+
+/* Legacy semantic text and new utility classes have identical meanings. */
+.ounissi-app :is(.ui-text--success, .w3-text-green, .w3-text-teal, .text-success) { color: var(--ui-success-text) !important; }
+.ounissi-app :is(.ui-text--warning, .w3-text-orange, .w3-text-amber, .text-warning) { color: var(--ui-warning-text) !important; }
+.ounissi-app :is(.ui-text--danger, .w3-text-red, .text-danger) { color: var(--ui-danger-text) !important; }
+.ounissi-app :is(.ui-text--info, .w3-text-blue, .text-info) { color: var(--ui-info-text) !important; }
+.ounissi-app :is(.ui-text--muted, .w3-text-grey) { color: var(--ui-muted) !important; }
+.ounissi-app table:not(.ui-plain-table) td.ui-empty-value { color: var(--ui-danger-text); }
+
+/* Row states remain distinct for warnings, confirmed work and leave periods. */
+.ounissi-app :is(.w3-pale-green, .ui-row--success) { color: var(--ui-text) !important; background-color: var(--ui-success-bg) !important; }
+.ounissi-app :is(.w3-pale-yellow, .ui-row--warning) { color: var(--ui-text) !important; background-color: var(--ui-warning-bg) !important; }
+.ounissi-app :is(.w3-pale-red, .ui-row--danger) { color: var(--ui-text) !important; background-color: var(--ui-danger-bg) !important; }
+.ounissi-app :is(.w3-pale-blue, .ui-row--info) { color: var(--ui-text) !important; background-color: var(--ui-info-bg) !important; }
+/* The old dark hover rule must not hide a row's status when it is hovered. */
+html .ounissi-app .w3-hoverable tbody tr:is(.w3-pale-green, .ui-row--success):hover { background-color: var(--ui-success-bg) !important; }
+html .ounissi-app .w3-hoverable tbody tr:is(.w3-pale-yellow, .ui-row--warning):hover { background-color: var(--ui-warning-bg) !important; }
+html .ounissi-app .w3-hoverable tbody tr:is(.w3-pale-red, .ui-row--danger):hover { background-color: var(--ui-danger-bg) !important; }
+
+/* Badges use the same semantic colors whether rendered by W3 or Bootstrap. */
+.ounissi-app :is(.badge, .w3-tag) { padding: .32em .65em; border-radius: 999px; font-size: 12px; font-weight: 650; line-height: 1.25; }
+.ounissi-app :is(.badge-success, .w3-tag.w3-green) { color: var(--ui-success-text) !important; background: var(--ui-success-bg) !important; }
+.ounissi-app :is(.badge-warning, .w3-tag.w3-amber) { color: var(--ui-warning-text) !important; background: var(--ui-warning-bg) !important; }
+.ounissi-app :is(.badge-danger, .w3-tag.w3-red) { color: var(--ui-danger-text) !important; background: var(--ui-danger-bg) !important; }
+.ounissi-app :is(.badge-info, .w3-tag.w3-blue) { color: var(--ui-info-text) !important; background: var(--ui-info-bg) !important; }
+.ounissi-app :is(.badge-secondary, .w3-tag.w3-dark-grey) { color: var(--ui-muted) !important; background: var(--ui-surface-soft) !important; }
+
+/* Primary, destructive and secondary actions retain their semantic roles. */
+.ounissi-app :where(button:not(.icon-button):not(.account-action):not(.tab):not([class*="close"]):not([data-alert-close]):not([data-popup-close]), input[type="submit"], input[type="button"]) {
+    color: var(--ui-action-on-solid); background: var(--ui-action-primary);
+}
+.ounissi-app :is(.btn-primary, .btn-success, .w3-button.w3-green, .w3-button.w3-blue, .w3-button.w3-teal, .w3-button.w3-amber),
+.ounissi-app :is(.w3-button.w3-green, .w3-button.w3-blue, .w3-button.w3-teal, .w3-button.w3-amber):hover {
+    color: var(--ui-action-on-solid) !important; background: var(--ui-action-primary) !important; border-color: var(--ui-action-primary) !important;
+}
+.ounissi-app :is(.btn-danger, .w3-button.w3-red), .ounissi-app .w3-button.w3-red:hover {
+    color: var(--ui-action-on-solid) !important; background: var(--ui-action-danger) !important; border-color: var(--ui-action-danger) !important;
+}
+.ounissi-app :is(.btn-secondary, .btn-outline-secondary, .w3-button.w3-dark-grey), .ounissi-app .w3-button.w3-dark-grey:hover {
+    color: var(--ui-text) !important; background: var(--ui-surface) !important; border-color: var(--ui-border-strong) !important;
+}
+.ounissi-app .btn-warning { color: var(--ui-warning-text) !important; background: var(--ui-warning-bg) !important; border-color: var(--ui-warning-border) !important; }
+.ounissi-app .btn-info { color: var(--ui-info-text) !important; background: var(--ui-info-bg) !important; border-color: var(--ui-info-border) !important; }
+.ounissi-app .btn-outline-primary {
+    color: var(--ui-success-text); background: var(--ui-surface); border-color: var(--ui-success-border);
+}
+.ounissi-app .btn-outline-primary:hover { color: var(--ui-action-on-solid); background: var(--ui-action-primary); border-color: var(--ui-action-primary); }
+.ounissi-app :is(.btn-secondary, .btn-outline-secondary, .w3-button.w3-dark-grey):hover { background: var(--ui-surface-soft) !important; }
+
+/* Small reusable layout helpers replace fixed per-element styling. */
+.ui-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ui-check-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; cursor: pointer; }
+.ui-section-title { margin-top: 0; }
+.ui-inline-form { display: inline; }
+.ui-scroll-list { max-height: 15rem; overflow: auto; }
+.ui-select-column { width: 50px; }
+.ui-description-column { width: 90%; }
+.ounissi-app .ui-field-wide { width: min(100%, 60rem); }
+.ounissi-app .ui-table-select { width: 100%; }
+.ounissi-app .ui-textarea--resizable { resize: both; }
+.ounissi-app .table-container.is-active { display: block; }
+.ounissi-app .w3-ul > li { border-color: var(--ui-border); }
+
+/* Native progress remains visible without JavaScript and reports its raw rate. */
+.ui-progress, .kpi-task-progress { display: flex; align-items: center; gap: 10px; min-width: 100px; }
+.ui-progress__bar, .kpi-progress, .kpi-task-progress progress {
+    width: 100%; height: 8px; min-width: 45px; margin: 0; overflow: hidden; border: 0; border-radius: 99px;
+    background: var(--ui-border); accent-color: var(--ui-progress-fill);
+}
+.ui-progress__bar::-webkit-progress-bar, .kpi-progress::-webkit-progress-bar, .kpi-task-progress progress::-webkit-progress-bar { background: var(--ui-border); border-radius: 99px; }
+.ui-progress__bar::-webkit-progress-value, .kpi-progress::-webkit-progress-value, .kpi-task-progress progress::-webkit-progress-value { background: var(--ui-progress-fill); border-radius: 99px; }
+.ui-progress__bar::-moz-progress-bar, .kpi-progress::-moz-progress-bar, .kpi-task-progress progress::-moz-progress-bar { background: var(--ui-progress-fill); border-radius: 99px; }
+.ui-progress__value, .kpi-task-progress span { min-width: 42px; color: var(--ui-text); font-size: 12px; white-space: nowrap; }
+
+/* Contain absolutely positioned accessible labels inside horizontal scrollers. */
+.ounissi-app .table-scroll-shell { position: relative; }
+/* Attendance grids must scroll instead of squeezing names and dates into tall rows. */
+.ounissi-app #timesheet-table { min-width: max-content; }
+.ounissi-app table.w3-table-all tbody tr:nth-child(odd) { background-color: var(--ui-surface); }
+.ounissi-app table.w3-table-all tbody tr:nth-child(even) { background-color: var(--ui-surface-soft); }
+.ounissi-app :is(input, textarea)::placeholder { color: var(--ui-muted); opacity: 1; }
+.ounissi-app .list-group-item { color: var(--ui-text); background: var(--ui-surface); border-color: var(--ui-border); }
+/* Chosen's vendor defaults use dark text even when its dropdown is dark. */
+.ounissi-app .chosen-container .chosen-results { color: var(--ui-text); }
+.ounissi-app .chosen-container .chosen-results li:is(.group-result, .disabled-result) { color: var(--ui-muted); }
+.ounissi-app .chosen-container .chosen-results li.highlighted { color: var(--ui-action-on-solid); background: var(--ui-action-primary); }
+.ounissi-app .chosen-container .chosen-default { color: var(--ui-muted) !important; }

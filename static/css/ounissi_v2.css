@@ -402,7 +402,7 @@ body.ounissi-app {
 
 .page-intro__copy h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); }
 .page-intro__copy p { max-width: 720px; margin: 5px 0 0; color: var(--ui-muted); font-size: 12.5px; }
-.page-intro__badge { border-radius: 999px; color: #047857; background: #d1fae5; padding: 6px 10px; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.page-intro__badge { border-radius: 999px; padding: 6px 10px; font-size: 9.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 
 .content-surface > h1:first-child,
 .content-surface > h2:first-child {
@@ -458,17 +458,17 @@ body.ounissi-app {
 .ounissi-app .form-row > [class*="col-"] { padding-right: 7px; padding-left: 7px; }
 .ounissi-app .form-group { margin-bottom: 13px; }
 .ounissi-app .helptext, .ounissi-app .text-muted { color: var(--ui-muted-soft) !important; font-size: 10.5px; }
-.ounissi-app ul.errorlist { margin: 4px 0 0; border-radius: 8px; color: #be123c; background: #fff1f2; padding: 6px 9px; list-style: none; font-size: 10.5px; }
+.ounissi-app ul.errorlist { margin: 4px 0 0; border-radius: 8px; padding: 6px 9px; list-style: none; font-size: 10.5px; }
 
 /* Chosen: retain plugin operation, replace appearance only. */
 .ounissi-app .chosen-container { width: 100% !important; font: 500 12px "Inter", sans-serif; }
 .ounissi-app .chosen-container-single .chosen-single { height: 40px; border: 1px solid var(--ui-border-strong); border-radius: 11px; color: var(--ui-text); background: var(--ui-surface); padding: 7px 11px; box-shadow: none; }
 .ounissi-app .chosen-container-single .chosen-single div b { background-position-y: 9px; }
 .ounissi-app .chosen-container-multi .chosen-choices { min-height: 42px; border: 1px solid var(--ui-border-strong); border-radius: 11px; color: var(--ui-text); background: var(--ui-surface); padding: 4px 6px; box-shadow: none; }
-.ounissi-app .chosen-container-multi .chosen-choices li.search-choice { border: 0; border-radius: 7px; color: #047857; background: #d1fae5; padding: 6px 24px 6px 8px; box-shadow: none; font-weight: 700; }
+.ounissi-app .chosen-container-multi .chosen-choices li.search-choice { border: 0; border-radius: 7px; color: var(--ui-success-text); background: var(--ui-success-bg); padding: 6px 24px 6px 8px; box-shadow: none; font-weight: 700; }
 .ounissi-app .chosen-container-active .chosen-single, .ounissi-app .chosen-container-active .chosen-choices { border-color: var(--ui-emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, .12); }
 .ounissi-app .chosen-container .chosen-drop { margin-top: 5px; border: 1px solid var(--ui-border); border-radius: 12px; color: var(--ui-text); background: var(--ui-surface); box-shadow: var(--ui-shadow-lg); }
-.ounissi-app .chosen-container .chosen-results li.highlighted { border-radius: 7px; background: var(--ui-emerald); }
+.ounissi-app .chosen-container .chosen-results li.highlighted { border-radius: 7px; }
 
 /* ---------- Buttons ---------- */
 
@@ -488,14 +488,6 @@ body.ounissi-app {
 
 .ounissi-app button:hover, .ounissi-app .btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
 .ounissi-app button:active, .ounissi-app .btn:active { transform: translateY(0); }
-.ounissi-app button:not([class]):not([style]), .ounissi-app .btn-primary { color: white; background: linear-gradient(135deg, var(--ui-emerald), var(--ui-emerald-strong)); }
-.ounissi-app .btn-success { color: white; background: var(--ui-emerald); }
-.ounissi-app .btn-danger { color: white; background: var(--ui-rose); }
-.ounissi-app .btn-warning { color: #422006; background: #fbbf24; }
-.ounissi-app .btn-secondary { color: white; background: #64748b; }
-.ounissi-app .btn-info { color: white; background: var(--ui-sky); }
-.ounissi-app .btn-outline-primary { border-color: #a7f3d0; color: #047857; background: transparent; }
-.ounissi-app .btn-outline-primary:hover { color: white; background: var(--ui-emerald); }
 .ounissi-app button[style*="transparent"] { border-color: var(--ui-border) !important; color: var(--ui-emerald-strong) !important; background: var(--ui-surface) !important; }
 
 /* ---------- Tables and DataTables ---------- */
@@ -729,12 +721,6 @@ body.ounissi-app {
 .app-alert { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; border: 1px solid var(--ui-border); border-radius: 12px; color: var(--ui-text); background: var(--ui-surface); padding: 10px 12px; box-shadow: var(--ui-shadow-sm); }
 .app-alert > span { flex: 1; font-size: 11.5px; font-weight: 600; }
 .app-alert > button { min-height: auto !important; border: 0 !important; color: var(--ui-muted) !important; background: transparent !important; padding: 0 3px !important; font-size: 17px !important; }
-.app-alert--success { border-color: #a7f3d0; background: #ecfdf5; }
-.app-alert--success > i { color: var(--ui-emerald); }
-.app-alert--error, .app-alert--danger { border-color: #fecdd3; background: #fff1f2; }
-.app-alert--error > i, .app-alert--danger > i { color: var(--ui-rose); }
-.app-alert--warning { border-color: #fde68a; background: #fffbeb; }
-.app-alert--warning > i { color: var(--ui-amber); }
 
 /* ---------- Loading dialog ---------- */
 
@@ -786,7 +772,6 @@ body.ounissi-app {
 
 @media (max-width: 480px) {
     .app-sidebar { width: min(86vw, 300px); }
-    .topbar-tools [data-theme-toggle] { display: none; }
     .app-main { padding: 10px; }
 }
 
@@ -794,10 +779,6 @@ body.ounissi-app {
 
 html[data-theme="dark"] .app-topbar { border-color: var(--ui-border); }
 html[data-theme="dark"] .ounissi-app .w3-hoverable tbody tr:hover { background: #14243a !important; }
-html[data-theme="dark"] .ounissi-app .app-alert--success { color: #a7f3d0; background: #07382d; }
-html[data-theme="dark"] .ounissi-app .app-alert--warning { color: #fde68a; background: #3e2c08; }
-html[data-theme="dark"] .ounissi-app .app-alert--error, html[data-theme="dark"] .ounissi-app .app-alert--danger { color: #fecdd3; background: #450f1f; }
-html[data-theme="dark"] .ounissi-app .chosen-container-multi .chosen-choices li.search-choice { color: #a7f3d0; background: #065f46; }
 html[data-theme="dark"] .ounissi-app .chosen-container .chosen-results li.no-results { color: var(--ui-muted); background: var(--ui-surface-soft); }
 html[data-theme="dark"] .ounissi-app #scheduleItems-table tfoot td { background: #092f28; }
 html[data-theme="dark"] .ounissi-app .progress-value-label { color: var(--ui-muted); }
