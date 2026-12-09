@@ -6,7 +6,7 @@
 
 <h1>Creation Requetes</h1>
     {% if error_message %}
-    <p style="color: red;">{{ error_message }}</p>
+    <div class="app-alert app-alert--error" role="alert"><i class="fa fa-exclamation-circle" aria-hidden="true"></i><span>{{ error_message }}</span></div>
     {% endif %}
 
     <form id="queryForm" method="post">
@@ -27,10 +27,10 @@
         <button type="button" id="addParameter">Add Parameter</button><br><br>
 
         <label for="queryText">Query Text:</label><br>
-        <textarea id="queryText" name="queryText" required style="resize:both" rows="10" cols="70"></textarea><br><br>
+        <textarea id="queryText" name="queryText" required class="ui-textarea--resizable" rows="10" cols="70"></textarea><br><br>
 
         <label for="help">Query Help:</label><br>
-        <textarea id="help" name="help" style="resize:both"></textarea><br><br>
+        <textarea id="help" name="help" class="ui-textarea--resizable"></textarea><br><br>
 
         <button type="submit">Create Query</button>
         <button type="button" id="test_query">Test Query</button>

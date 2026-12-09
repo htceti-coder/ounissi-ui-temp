@@ -3,37 +3,6 @@
 {% load custom_filters %}
 {% load static %}
 {% block content %}
-<style>
-  /* Basic styles for tabs */
-  .tab {
-    cursor: pointer;
-    padding: 10px;
-    border: 1px solid #ccc;
-    display: inline-block;
-    background-color: #f9f9f9;
-  }
-
-  .tab:hover {
-    background-color: #ddd;
-  }
-
-  .tab.active {
-    background-color: #fff;
-    border-bottom: none;
-  }
-
-  .table-container {
-    display: none;
-    border: 1px solid #ccc;
-    padding: 10px;
-  }
-
-  .table-wrapper {
-    margin: 10px;
-  }
-</style>
-
-
     <h1>Creation TRTs</h1>
     <form method="post" id="main-form">
         {% csrf_token %}
@@ -128,7 +97,7 @@
 
             </table>
         </div>
-        <div id="Details" class="table-container" style="display: block;">
+        <div id="Details" class="table-container is-active">
             <h2>Details TRT</h2>
             <table class="table" id="scheduleItems-table">
               <thead>

@@ -66,7 +66,7 @@
           <td>{{ emplacement }}</td><td>{{ assignment.employee|default_if_none:'—' }}</td>
           <td>{{ assignment.date_debut|date:'d/m/Y' }}</td><td>{{ assignment.date_fin|date:'d/m/Y' }}</td>
           <td>{{ assignment.operation|default_if_none:'—' }}</td>
-          <td><button type="button" class="delete-btn" data-delete-url="{% url 'delete_assignment' assignment.id %}">Supprimer</button></td>
+          <td><button type="button" class="delete-btn btn btn-danger btn-sm" data-delete-url="{% url 'delete_assignment' assignment.id %}">Supprimer</button></td>
         </tr>
         {% endfor %}
       {% empty %}
@@ -75,12 +75,12 @@
     </tbody>
   </table>
 
-  <div id="confirmationModal" class="w3-modal" role="dialog" aria-modal="true" aria-labelledby="stock-confirm-title" style="display:none">
+  <div id="confirmationModal" class="w3-modal" role="dialog" aria-modal="true" aria-labelledby="stock-confirm-title" aria-hidden="true">
     <div class="w3-modal-content w3-card-4">
       <header class="w3-container"><h2 id="stock-confirm-title">Confirmer les affectations</h2></header>
       <div id="modal-body" class="w3-container"></div>
       <footer class="w3-container w3-padding">
-        <button type="button" id="close-button">Annuler</button>
+        <button type="button" id="close-button" class="btn btn-outline-secondary">Annuler</button>
         <button type="button" id="confirm-save" class="w3-button w3-green">Confirmer</button>
       </footer>
     </div>

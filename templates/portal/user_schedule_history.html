@@ -5,13 +5,13 @@
 {% block content%}
 
 <div class="w3-panel">
-  <div class="w3-row-padding" style="margin:0 -16px">
+  <div class="w3-row-padding">
     <form method="get" action="">
       {{ schedule_filter_form.as_p }}
       <button type="submit">Select TRT</button>
     </form>
     <div>
-        <h5><i class="fa fa-warning" style="font-size:24px;color:red"></i>Taches du {{ selected_schedule.date }}</h5>
+        <h5><i class="fa fa-history ui-text--muted" aria-hidden="true"></i> Tâches du {{ selected_schedule.date }}</h5>
         <table class="filtertable w3-table w3-striped w3-white w3-border">
           <thead>
             <tr class="w3-light-grey">
@@ -33,9 +33,7 @@
               <td>{{ schedule_item.task.priority }}</td>
               <td>{{ progression }}</td>
               <td>
-                <div class="w3-grey">
-                  <div class="w3-container w3-left w3-green" style="width:clamp(0%, {{ schedule_item.progression_rate|default_if_none:0 }}%, 100%)">{{ schedule_item.progression_rate }}%</div>
-                </div>
+                {% include 'includes/progress.html' with value=schedule_item.progression_rate label=schedule_item.task %}
               </td>
             </tr>
             {% endwith %}

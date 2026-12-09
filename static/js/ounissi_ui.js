@@ -578,10 +578,7 @@
     function colorEmptyCells(scope) {
         selectAll("td", scope || document).forEach(function (cell) {
             var value = (cell.textContent || "").trim();
-            if (value === "None" || value === "null" || value === "N/A") {
-                cell.classList.add("ui-empty-value");
-                cell.style.color = "var(--ui-rose)";
-            }
+            cell.classList.toggle("ui-empty-value", value === "None" || value === "null" || value === "N/A");
         });
     }
 

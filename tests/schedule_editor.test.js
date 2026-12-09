@@ -53,6 +53,7 @@ async function setup(data) {
         assert.equal(ui.document.querySelector('#assignment-list svg'), null, 'assignment labels remain inert');
         durations[0].value = '00:45:00'; durations[0].dispatchEvent(new ui.window.Event('input', {bubbles: true}));
         assert.equal(ui.document.querySelector('[data-task-total]').textContent, '02:05:00');
+        assert.equal(ui.document.querySelector('[data-task-total]').classList.contains('planner-danger'), true);
         assert.equal(ui.document.querySelector('[data-employee-total]').textContent, '00:45:00');
         assert.match($('planner-warnings').textContent, /dépassent/);
         ui.setConfirm(false); $('auto-distribute').click();
@@ -64,6 +65,7 @@ async function setup(data) {
         durations[0].value = '00:45:00'; durations[0].dispatchEvent(new ui.window.Event('input', {bubbles: true}));
         ui.document.querySelectorAll('#assignment-list button')[1].click();
         assert.equal(ui.document.querySelector('[data-task-total]').textContent, '01:25:00', 'delete refreshes task total');
+        assert.equal(ui.document.querySelector('[data-task-total]').classList.contains('planner-danger'), false);
         assert.equal($('summary-unassigned').textContent, '00:35:00', 'delete refreshes remaining work');
         assert.equal(ui.document.querySelector('[data-task-remaining]').textContent, '00:35:00');
         $('task-unassigned-only').click();

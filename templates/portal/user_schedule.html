@@ -10,12 +10,12 @@
 
 
   <div class="w3-panel">
-    <div class="w3-row-padding" style="margin:0 -16px">
+    <div class="w3-row-padding">
       <div>
         {% if not logged_data.employee %}
         <div class="app-alert app-alert--warning" role="alert"><span>Aucun profil d’employé n’est associé à ce compte.</span></div>
         {% elif not current_schedule %}
-        <h5 style="color:red">Pas de TRT en cours</h5>
+        <div class="app-alert app-alert--info" role="status"><i class="fa fa-info-circle" aria-hidden="true"></i><span>Pas de TRT en cours</span></div>
         {% else %}
         <h5>TRT en Cours</h5>
         <h4>Taches du {{ selected_schedule.date }}</h4>
@@ -62,14 +62,14 @@
       {% for task_saisie in tasks_saisie %}
         {%if task_saisie.menu %}
       <tr>
-        <td width="90%">{{ task_saisie.task_name }}</td>
+        <td class="ui-description-column">{{ task_saisie.task_name }}</td>
         <td>
           <form class="form_lookup_form" method="post" action="{% url 'get_model_form' %}">
             {% csrf_token %}
             <input type="hidden" name="task_id" value="{{ task_saisie.id }}">
             <input type="hidden" name="employee_id" value="{{ logged_data.employee.id }}">
             <input type="hidden" name="selected_schedule" value="{{ selected_schedule.id }}">
-            <button type="button" class="form_lookup_button btn bg-transparent btn-outline-primary" data-task-form-open aria-label="Ouvrir le formulaire"><i class="fa fa-plus"></i></button>
+            <button type="button" class="form_lookup_button btn btn-outline-primary" data-task-form-open aria-label="Ouvrir le formulaire"><i class="fa fa-plus"></i></button>
           </form>
         </td>
       </tr>
@@ -82,7 +82,7 @@
 
       {% for task_demande in tasks_demande %}
       <tr>
-        <td width="90%">{{ task_demande.task_name }}</td>
+        <td class="ui-description-column">{{ task_demande.task_name }}</td>
         <td>
           <form method="post" action="{% url 'add_or_edit_schedule_item' %}">
             {% csrf_token %}
@@ -91,7 +91,7 @@
             <input type="hidden" name="schedule" value="{{ selected_schedule.id }}">
             <input type="hidden" name="assigned_time" value="{{ task_demande.average_duration }}">
             <input type="hidden" name="progression_rate" value="100">
-            <button type="submit" class="btn bg-transparent btn-outline-primary" aria-label="Ajouter la tâche"><i class="fa fa-plus"></i></button>
+            <button type="submit" class="btn btn-outline-primary" aria-label="Ajouter la tâche"><i class="fa fa-plus"></i></button>
           </form>
         </td>
       </tr>

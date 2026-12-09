@@ -93,7 +93,7 @@
                 </td>
                 <td>
                     {% if logged_data.leader or logged_data.group.name == "Admin" %}
-                        <form method="post" action="" style="display:inline;">
+                        <form method="post" action="" class="ui-inline-form">
                             {% csrf_token %}
                             <input type="hidden" name="leave_id" value="{{ leave.id }}">
                             <button type="submit" name="action" value="approve" class="btn btn-success btn-sm" title="Approuver">

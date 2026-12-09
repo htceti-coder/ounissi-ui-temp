@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Attendance Import</title>
-</head>
-<body>
+{% extends 'base2.html' %}
+{% block title %}Attendance Import{% endblock %}
+{% block content %}
+<div class="w3-panel">
     <h1>Imported Attendance Logs</h1>
     {% if attendance_logs %}
         <table>
@@ -27,5 +25,5 @@
     {% else %}
         <p>No attendance logs found.</p>
     {% endif %}
-</body>
-</html>
+</div>
+{% endblock %}

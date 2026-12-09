@@ -23,7 +23,7 @@
         if (event.target === modal || event.target.closest('[data-task-form-close]')) closeModal();
     });
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modal.style.display !== 'none') closeModal();
+        if (event.key === 'Escape' && modal.style.display === 'block') closeModal();
     });
 
     // Delegation keeps buttons working when DataTables paginates or redraws rows.

@@ -30,7 +30,7 @@
 <!--  <button type="button" id="tab-Progress" class="tab" role="tab" aria-controls="Progress" aria-selected="false" onclick="openTab(event, 'Progress')">Progression</button>-->
 </div>
 
-<div id="Details" class="table-container" role="tabpanel" aria-labelledby="tab-Details" style="display: block;">
+<div id="Details" class="table-container is-active" role="tabpanel" aria-labelledby="tab-Details">
 
 <h2>Tâches manuelles</h2>
 {% if can_manage_trt %}{% include 'schedule/bulk_manual_toolbar.html' with source='selected' %}{% endif %}
@@ -88,9 +88,7 @@
                 <td>{{ schedule_item.progress_lines }}</td>
 
                 <td>
-                <div class="w3-grey">
-                  <div class="w3-container w3-left w3-green" style="width:clamp(0%, {{ schedule_item.progression_rate|default_if_none:0 }}%, 100%)">{{ schedule_item.progression_rate }}%</div>
-                </div>
+                {% include 'includes/progress.html' with value=schedule_item.progression_rate label=schedule_item.task %}
               </td>
             </tr>
         {% endif %}
@@ -204,7 +202,7 @@
 </table>
 </div>
     <!-- Modal for Form -->
-<div id="formModal" class="w3-modal" style="display: none" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="task-form-title">
+<div id="formModal" class="w3-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="task-form-title">
     <div class="w3-modal-content w3-animate-top w3-card-4">
         <header class="w3-container w3-teal">
             <button type="button" class="w3-button w3-display-topright" data-task-form-close aria-label="Fermer">&times;</button>
@@ -229,7 +227,7 @@
 // Function to handle tab switching
 function openTab(evt, tabName) {
   document.querySelectorAll('.table-container[role="tabpanel"]').forEach(function (panel) {
-    panel.style.display = panel.id === tabName ? 'block' : 'none';
+    panel.classList.toggle('is-active', panel.id === tabName);
   });
   document.querySelectorAll('.tabs [role="tab"]').forEach(function (tab) {
     const active = tab === evt.currentTarget;

@@ -1,0 +1,7 @@
+{% load l10n %}
+{% with rate=value|default_if_none:0 %}
+<div class="ui-progress">
+  <progress class="ui-progress__bar" value="{{ rate|unlocalize }}" max="100" aria-label="Progression{% if label %} : {{ label }}{% endif %}" aria-valuetext="{{ rate }} %"></progress>
+  <span class="ui-progress__value" aria-hidden="true">{{ rate }} %</span>
+</div>
+{% endwith %}

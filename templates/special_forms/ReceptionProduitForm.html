@@ -18,8 +18,8 @@
             {% endfor %}
         </select>
 
-        <span>Lignes: <input id="start1" name="employee1_range_start" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
-        <span>A: <input id="end1" name="employee1_range_end" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>Lignes: <input id="start1" name="employee1_range_start" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>A: <input id="end1" name="employee1_range_end" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
         <span><a>Durée affectée :</a><a id="number1">--:--:--</a></span>
 <!--        <input type="hidden" id="item1_time" name="item1_time">-->
 
@@ -33,8 +33,8 @@
             {% endfor %}
         </select>
 
-        <span>Lignes: <input id="start2" name="employee2_range_start" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
-        <span>A: <input id="end2" name="employee2_range_end" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>Lignes: <input id="start2" name="employee2_range_start" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>A: <input id="end2" name="employee2_range_end" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
         <span><a>Durée affectée :</a><a id="number2">--:--:--</a></span>
     </div>
     <div>
@@ -45,8 +45,8 @@
             <option value="{{ employee.employee.id }}">{{ employee.employee }}</option>
             {% endfor %}
         </select>
-        <span>Lignes: <input id="start3" name="employee3_range_start" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
-        <span>A: <input id="end3" name="employee3_range_end" type="number" min="1" size="3" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>Lignes: <input id="start3" name="employee3_range_start" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
+        <span>A: <input id="end3" name="employee3_range_end" type="number" min="1" oninput="updateRangeDurations({{ items_list }})"></span>
         <span><a>Durée affectée :</a><a id="number3">--:--:--</a></span>
     </div>
     <input type="hidden" name="supplier" value="{{ original_task.supplier }}">

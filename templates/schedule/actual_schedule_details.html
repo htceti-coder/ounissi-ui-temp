@@ -26,7 +26,7 @@
   <button type="button" id="tab-Reported" class="tab" role="tab" aria-controls="Reported" aria-selected="false" tabindex="-1" onclick="openTab(event, 'Reported')">Tâches reportées</button>
 </div>
 
-<div id="Details" class="table-container" role="tabpanel" aria-labelledby="tab-Details" style="display: block;">
+<div id="Details" class="table-container is-active" role="tabpanel" aria-labelledby="tab-Details">
     <div>
         <h5>Ajouter une nouvelle assignation ou modifier une existante</h5>
         <form method="post" action="{% url 'add_or_edit_schedule_item' %}" class="assignment-inline">
@@ -169,9 +169,7 @@
                 <td>{{ schedule_item.progress_lines }}</td>
 
                 <td>
-                <div class="w3-grey">
-                  <div class="w3-container w3-left w3-green" style="width:clamp(0%, {{ schedule_item.progression_rate|default_if_none:0 }}%, 100%)">{{ schedule_item.progression_rate }}%</div>
-                </div>
+                {% include 'includes/progress.html' with value=schedule_item.progression_rate label=schedule_item.task %}
               </td>
             </tr>
         {% endif %}
@@ -236,9 +234,7 @@
                 <td>{{ schedule_item.progress_lines }}</td>
 
                 <td>
-                <div class="w3-grey">
-                  <div class="w3-container w3-left w3-green" style="width:clamp(0%, {{ schedule_item.progression_rate|default_if_none:0 }}%, 100%)">{{ schedule_item.progression_rate }}%</div>
-                </div>
+                {% include 'includes/progress.html' with value=schedule_item.progression_rate label=schedule_item.task %}
               </td>
             </tr>
         {% endif %}
@@ -296,9 +292,7 @@
           <td>{{ task.task.task_name }}</td>
           <td>{{ task.total_assigned_time }}</td>
           <td>
-              <div class="w3-grey">
-                  <div class="w3-container w3-left w3-green" style="width:clamp(0%, {{ task.completion|default_if_none:0 }}%, 100%)">{{ task.completion|default_if_none:0 }}%</div>
-              </div>
+              {% include 'includes/progress.html' with value=task.completion label=task.task %}
           </td>
       </tr>
       {% endfor %}
@@ -362,7 +356,7 @@
 </form>
 </div>
     <!-- Modal for Form -->
-<div id="formModal" class="w3-modal" style="display: none" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="task-form-title">
+<div id="formModal" class="w3-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="task-form-title">
     <div class="w3-modal-content w3-animate-top w3-card-4">
         <header class="w3-container w3-teal">
             <button type="button" class="w3-button w3-display-topright" data-task-form-close aria-label="Fermer">&times;</button>
@@ -382,7 +376,7 @@
 // Function to handle tab switching
 function openTab(evt, tabName) {
   document.querySelectorAll('.table-container[role="tabpanel"]').forEach(function (panel) {
-    panel.style.display = panel.id === tabName ? 'block' : 'none';
+    panel.classList.toggle('is-active', panel.id === tabName);
   });
   document.querySelectorAll('.tabs [role="tab"]').forEach(function (tab) {
     const active = tab === evt.currentTarget;

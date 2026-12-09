@@ -54,10 +54,12 @@ async function postToNinja(payload, rowElements) {
 
         if (response.ok) {
             // Visual feedback for successful rows
-            rowElements.forEach(row => {
-                row.style.transition = "background-color 0.8s";
-                row.style.backgroundColor = "#e8f5e9"; // Soft Success Green
-                row.classList.remove('w3-pale-red'); // Remove warning color if present
+            rowElements.forEach((row, index) => {
+                // Reflect the submitted leave type, not a selection changed while
+                // the request was in flight. Colors come from the shared theme.
+                const savedLeaveType = payload[index].leave_type;
+                row.classList.remove('w3-pale-red', 'w3-pale-green', 'w3-pale-yellow');
+                row.classList.add(savedLeaveType && savedLeaveType !== 'NONE' ? 'w3-pale-yellow' : 'w3-pale-green');
 
                 // Check for standard or new save buttons inside the row
                 const btn = row.querySelector('button[id^="btn-"]');
